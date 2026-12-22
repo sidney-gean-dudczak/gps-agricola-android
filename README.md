@@ -2,7 +2,7 @@
 
 Fundação de um aplicativo Android nativo para apoio à pulverização agrícola. O projeto foi iniciado com foco em funcionamento offline, separação de responsabilidades e evolução incremental para recursos de geoprocessamento e navegação em lavouras.
 
-> **Status:** Fase 1 — fundação da aplicação.
+> **Status:** Fase 2.1 concluída — leitura de localização GPS real.
 
 ## Objetivo
 
@@ -21,8 +21,11 @@ Nesta versão estão disponíveis:
 - Solicitação das permissões de localização fina e aproximada.
 - Indicador visual de funcionamento offline.
 - Tema visual com Material Design 3.
+- Leitura de localização GPS real na tela “Mapear lavoura”, com latitude, longitude, precisão estimada, horário da última atualização e estado do GPS.
+- Atualização da posição enquanto a tela de mapeamento está ativa, com encerramento do `LocationListener` ao sair dela.
+- Tratamento de permissão ausente, GPS desativado e ausência de sinal/posição válida.
 
-As telas de mapeamento, planejamento, pulverização e histórico são placeholders e informam que os recursos ainda não foram implementados.
+As telas de planejamento, pulverização e histórico continuam sendo placeholders e informam que os recursos ainda não foram implementados. A tela de mapeamento exibe a localização GPS real, mas ainda não registra perímetros.
 
 ## Funcionalidades ainda não implementadas
 
@@ -66,7 +69,7 @@ app/src/main/java/br/com/gpsagricola/
     └── home/             # Tela inicial e estado de disponibilidade do GPS
 ```
 
-As áreas `field`, `planning`, `navigation` e `coverage` estão representadas nesta fase por destinos informativos na navegação. Modelos, casos de uso, entidades Room e repositórios serão adicionados quando cada fluxo for implementado.
+O destino `field` contém a tela de leitura da localização GPS real. Os destinos `planning`, `navigation` e `coverage` continuam informativos. Modelos, casos de uso, entidades Room e repositórios serão adicionados quando cada fluxo for implementado.
 
 ## Requisitos de desenvolvimento
 
@@ -115,14 +118,20 @@ BUILD SUCCESSFUL in 38s
 
 O APK foi gerado e instalado em um Redmi Note 12S, onde o aplicativo abriu corretamente. Essa validação confirma a compilação e a inicialização da versão atual, sem indicar que os recursos agrícolas ainda planejados estejam implementados ou funcionais.
 
+### Validação da Fase 2.1
+
+A leitura de localização GPS real foi testada em um Redmi Note 12S. Durante o teste, o aplicativo exibiu estado **Ativo**, latitude e longitude reais, precisão estimada de **2,8 m** e o horário da última atualização.
+
+A precisão depende das condições de recepção do celular, incluindo obstáculos, ambiente, qualidade do receptor, disponibilidade dos satélites e possíveis interferências. O valor exibido não representa precisão garantida para operação agrícola de alta exatidão.
+
 ## Roadmap
 
-### Fase 2 — Persistência e mapeamento
+### Fase 2.2 — Persistência e mapeamento
 
 - Definir entidades de lavoura e operação;
 - Adicionar Room e repositórios locais;
-- Capturar pontos reais do percurso com `LocationManager`;
-- Exibir o perímetro registrado;
+- Registrar pontos reais do percurso com `LocationManager`;
+- Exibir e persistir o perímetro registrado;
 - Calcular a área geográfica em hectares;
 - Adicionar validações de precisão e qualidade do sinal.
 
